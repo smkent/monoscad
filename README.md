@@ -3,7 +3,7 @@
 [![bulbasaur0 on Printables][printables-profile-badge]][printables-profile]
 [![License](https://img.shields.io/github/license/smkent/monoscad)](https://github.com/smkent/monoscad/blob/main/LICENSE)
 [![CI](https://github.com/smkent/monoscad/actions/workflows/ci.yaml/badge.svg)](https://github.com/smkent/monoscad/actions/workflows/ci.yaml)
-[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot)](https://renovatebot.com)
+[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovate&logoColor=white)](https://renovatebot.com)
 [![GitHub stars](https://img.shields.io/github/stars/smkent/monoscad?style=social)](https://github.com/smkent/monoscad)
 
 A monorepository for my [OpenSCAD][openscad] models and remixes. Print-ready

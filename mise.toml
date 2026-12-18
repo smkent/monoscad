@@ -1,5 +1,8 @@
 min_version = "2026.10.3"
 
+[settings]
+minimum_release_age = "P1W"
+
 [hooks]
 postinstall = [
   "[ -e .git ] && prek --quiet install || { echo \"No git repository found.\"; }",
@@ -7,8 +10,9 @@ postinstall = [
 ]
 
 [tools]
-betterleaks = "latest"
-jactionlint = "latest"
+betterleaks = "1"
+jactionlint = "2"
+"pipx:bump-my-version" = "latest"
 "pipx:commit-check" = "latest"
 "pipx:copier" = "latest"
 "pipx:scons" = "latest"
@@ -24,6 +28,15 @@ run = "prek run --all-files"
 [tasks.lt]
 description = "Run all formatters, static checks, and tests"
 run = [{ task = "lint" }, { task = "test" }]
+
+[tasks.release-notes]
+description = "Preview release notes (requires `gh` from the GitHub API)"
+run = "gh api repos/{owner}/{repo}/releases/generate-notes -f target_commitish=\"$(git rev-parse @)\" -f \"tag_name=(preview)\" -q .body || { echo \"Unable to preview release notes\"; }"
+
+[tasks.release]
+description = "Create and push a release tag (patch/minor/major)"
+raw_args = true
+run = [{ task = "release-notes" }, "bump-my-version bump -v"]
 
 [tasks.secretscan]
 description = "Scan git history for secrets"
